@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Simple Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/header_gradient"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/weather_forecast"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:letterSpacing="0.05"
+                android:fontFamily="sans-serif-condensed-light"
+                android:gravity="center"
+                android:textAllCaps="true" />
+
+        </LinearLayout>
+
+        <!-- Main Scrollable Content -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="24dp">
+
+                <!-- Loading & Error States -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp">
+
+                    <ProgressBar
+                        android:id="@+id/loadingProgressBar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:visibility="gone"
+                        android:indeterminate="true" />
+
+                    <TextView
+                        android:id="@+id/errorTextView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@android:color/holo_red_dark"
+                        android:textSize="14sp"
+                        android:gravity="center"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:visibility="gone" />
+
+                </FrameLayout>
+
+                <!-- Main Weather Card with Integrated Details -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/mainWeatherCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="12dp"
+                    app:cardBackgroundColor="@color/card_background"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="28dp"
+                        android:background="@drawable/gradient_background"
+                        android:gravity="center_horizontal">
+
+                        <!-- Location Info -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal"
+                            android:layout_marginBottom="20dp">
+
+                            <TextView
+                                android:id="@+id/cityNameTextView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="40sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/white"
+                                android:layout_marginBottom="6dp"
+                                android:fontFamily="sans-serif-light"
+                                android:letterSpacing="0.02" />
+
+                            <TextView
+                                android:id="@+id/countryTextView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="14sp"
+                                android:textColor="@color/accent_gold_light"
+                                android:letterSpacing="0.05" />
+
+                        </LinearLayout>
+
+                        <!-- Weather Icon - Large and Rounded -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="160dp"
+                            android:layout_height="160dp"
+                            android:layout_marginBottom="24dp"
+                            app:cardCornerRadius="80dp"
+                            app:cardElevation="8dp"
+                            app:cardBackgroundColor="@color/primary_dark_teal">
+
+                            <ImageView
+                                android:id="@+id/weatherIconImageView"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerInside"
+                                android:contentDescription="@string/weather_icon"
+                                android:padding="20dp" />
+
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Temperature - Large Display -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="8dp">
+
+                            <TextView
+                                android:id="@+id/temperatureTextView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="80sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/white"
+                                android:layout_marginEnd="8dp"
+                                android:fontFamily="sans-serif-light"
+                                android:lineHeight="80sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/celsius"
+                                android:textSize="32sp"
+                                android:textColor="@color/accent_gold"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+
+                        <!-- Weather Description -->
+                        <TextView
+                            android:id="@+id/weatherDescriptionTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="16sp"
+                            android:textColor="@color/white"
+                            android:layout_marginBottom="12dp"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.03" />
+
+                        <!-- Feels Like -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp"
+                            android:background="@drawable/rounded_background_light"
+                            android:layout_marginBottom="24dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/feels_like"
+                                android:textSize="12sp"
+                                android:textColor="@color/accent_gold_light"
+                                android:layout_marginEnd="4dp"
+                                android:fontFamily="sans-serif-condensed" />
+
+                            <TextView
+                                android:id="@+id/feelsLikeTextView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="14sp"
+                                android:textColor="@color/white"
+                                android:textStyle="bold"
+                                android:fontFamily="sans-serif-medium" />
+
+                        </LinearLayout>
+
+                        <!-- Detail Icons Row 1 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layout_marginBottom="16dp">
+
+                            <!-- Humidity Icon -->
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="80dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="8dp">
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="80dp"
+                                    android:layout_height="80dp"
+                                    android:layout_gravity="center"
+                                    app:cardCornerRadius="40dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="@color/card_background">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:padding="8dp">
+
+                                        <ImageView
+                                            android:layout_width="28dp"
+                                            android:layout_height="28dp"
+                                            android:src="@drawable/ic_humidity"
+                                            android:contentDescription="@string/humidity"
+                                            android:scaleType="centerInside"
+                                            android:layout_marginBottom="4dp" />
+
+                                        <TextView
+                                            android:id="@+id/humidityTextView"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textSize="16sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/accent_gold_light"
+                                            android:fontFamily="sans-serif-medium" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/humidity"
+                                            android:textSize="9sp"
+                                            android:textColor="@color/text_light"
+                                            android:fontFamily="sans-serif-condensed" />
+
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </FrameLayout>
+
+                            <!-- Pressure Icon -->
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="80dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp"
+                                android:layout_marginEnd="8dp">
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="80dp"
+                                    android:layout_height="80dp"
+                                    android:layout_gravity="center"
+                                    app:cardCornerRadius="40dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="@color/card_background">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:padding="8dp">
+
+                                        <ImageView
+                                            android:layout_width="28dp"
+                                            android:layout_height="28dp"
+                                            android:src="@drawable/ic_pressure"
+                                            android:contentDescription="@string/pressure"
+                                            android:scaleType="centerInside"
+                                            android:layout_marginBottom="4dp" />
+
+                                        <TextView
+                                            android:id="@+id/pressureTextView"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textSize="16sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/accent_gold_light"
+                                            android:fontFamily="sans-serif-medium" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/pressure"
+                                            android:textSize="9sp"
+                                            android:textColor="@color/text_light"
+                                            android:fontFamily="sans-serif-condensed" />
+
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </FrameLayout>
+
+                            <!-- Wind Speed Icon -->
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="80dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp">
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="80dp"
+                                    android:layout_height="80dp"
+                                    android:layout_gravity="center"
+                                    app:cardCornerRadius="40dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="@color/card_background">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:padding="8dp">
+
+                                        <ImageView
+                                            android:layout_width="28dp"
+                                            android:layout_height="28dp"
+                                            android:src="@drawable/ic_wind"
+                                            android:contentDescription="@string/wind_speed"
+                                            android:scaleType="centerInside"
+                                            android:layout_marginBottom="4dp" />
+
+                                        <TextView
+                                            android:id="@+id/windSpeedTextView"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textSize="16sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/accent_gold_light"
+                                            android:fontFamily="sans-serif-medium" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/wind_speed"
+                                            android:textSize="9sp"
+                                            android:textColor="@color/text_light"
+                                            android:fontFamily="sans-serif-condensed" />
+
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </FrameLayout>
+
+                        </LinearLayout>
+
+                        <!-- Detail Icons Row 2 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center">
+
+                            <!-- Cloudiness Icon -->
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="80dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="8dp">
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="80dp"
+                                    android:layout_height="80dp"
+                                    android:layout_gravity="center"
+                                    app:cardCornerRadius="40dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="@color/card_background">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:padding="8dp">
+
+                                        <ImageView
+                                            android:layout_width="28dp"
+                                            android:layout_height="28dp"
+                                            android:src="@drawable/ic_cloud"
+                                            android:contentDescription="@string/cloudiness"
+                                            android:scaleType="centerInside"
+                                            android:layout_marginBottom="4dp" />
+
+                                        <TextView
+                                            android:id="@+id/cloudinessTextView"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textSize="16sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/accent_gold_light"
+                                            android:fontFamily="sans-serif-medium" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/cloudiness"
+                                            android:textSize="9sp"
+                                            android:textColor="@color/text_light"
+                                            android:fontFamily="sans-serif-condensed" />
+
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </FrameLayout>
+
+                            <!-- Min Temp Icon -->
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="80dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp"
+                                android:layout_marginEnd="8dp">
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="80dp"
+                                    android:layout_height="80dp"
+                                    android:layout_gravity="center"
+                                    app:cardCornerRadius="40dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="@color/card_background">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:padding="8dp">
+
+                                        <ImageView
+                                            android:layout_width="28dp"
+                                            android:layout_height="28dp"
+                                            android:src="@drawable/ic_temp_low"
+                                            android:contentDescription="@string/min_temp"
+                                            android:scaleType="centerInside"
+                                            android:layout_marginBottom="4dp" />
+
+                                        <TextView
+                                            android:id="@+id/minTempTextView"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textSize="16sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/accent_gold_light"
+                                            android:fontFamily="sans-serif-medium" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/min_temp"
+                                            android:textSize="9sp"
+                                            android:textColor="@color/text_light"
+                                            android:fontFamily="sans-serif-condensed" />
+
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </FrameLayout>
+
+                            <!-- Max Temp Icon -->
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="80dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp">
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="80dp"
+                                    android:layout_height="80dp"
+                                    android:layout_gravity="center"
+                                    app:cardCornerRadius="40dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="@color/card_background">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:padding="8dp">
+
+                                        <ImageView
+                                            android:layout_width="28dp"
+                                            android:layout_height="28dp"
+                                            android:src="@drawable/ic_temp_high"
+                                            android:contentDescription="@string/max_temp"
+                                            android:scaleType="centerInside"
+                                            android:layout_marginBottom="4dp" />
+
+                                        <TextView
+                                            android:id="@+id/maxTempTextView"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:textSize="16sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/accent_gold_light"
+                                            android:fontFamily="sans-serif-medium" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/max_temp"
+                                            android:textSize="9sp"
+                                            android:textColor="@color/text_light"
+                                            android:fontFamily="sans-serif-condensed" />
+
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </FrameLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+    <!-- Floating Search Button (FAB style) -->
+    <ImageView
+        android:id="@+id/searchButton"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:src="@drawable/ic_search_arrow"
+        android:contentDescription="@string/search"
+        android:scaleType="centerInside"
+        android:background="@drawable/fab_background"
+        android:elevation="8dp"
+        android:padding="12dp" />
+
+</FrameLayout>

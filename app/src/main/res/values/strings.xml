@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Weather Forecast</string>
+    <string name="weather_forecast">Weather Forecast</string>
+    <string name="get_current_weather">Get real-time weather information</string>
+    <string name="search_city">Search city name...</string>
+    <string name="search">Search</string>
+    <string name="celsius">°C</string>
+    <string name="weather_icon">Weather Icon</string>
+    <string name="humidity">Humidity</string>
+    <string name="percent">%</string>
+    <string name="pressure">Pressure</string>
+    <string name="hpa">hPa</string>
+    <string name="wind_speed">Wind Speed</string>
+    <string name="m_s">m/s</string>
+    <string name="cloudiness">Cloudiness</string>
+    <string name="min_temp">Min Temp</string>
+    <string name="max_temp">Max Temp</string>
+    <string name="error_fetching_weather">Error fetching weather data</string>
+    <string name="please_enter_city">Please enter a city name</string>
+    <string name="feels_like">Feels Like</string>
+</resources>
